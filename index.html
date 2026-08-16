@@ -2,129 +2,13 @@
 <html lang="ar" dir="rtl">
 
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>قاموس المصطلحات</title>
+<title>محرك البحث</title>
 
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:"Segoe UI",Tahoma,sans-serif;
-}
-
-body{
-background:#EEF7FA;
-padding:35px;
-}
-
-.container{
-width:900px;
-margin:auto;
-}
-
-.header{
-background:linear-gradient(90deg,#0F6D95,#1B8EBF);
-color:#fff;
-padding:18px;
-border-radius:15px;
-font-size:30px;
-font-weight:bold;
-text-align:center;
-margin-bottom:20px;
-box-shadow:0 8px 20px rgba(0,0,0,.15);
-}
-
-.searchBox{
-position:relative;
-margin-bottom:25px;
-}
-
-.searchBox input{
-width:100%;
-padding:15px 55px 15px 20px;
-font-size:20px;
-border:2px solid #1B8EBF;
-border-radius:12px;
-outline:none;
-}
-
-.searchBox span{
-position:absolute;
-right:18px;
-top:50%;
-transform:translateY(-50%);
-font-size:24px;
-color:#1B8EBF;
-}
-
-#cards{
-display:flex;
-flex-direction:column;
-gap:18px;
-}
-.card{
-background:#fff;
-border-radius:14px;
-overflow:hidden;
-box-shadow:0 6px 16px rgba(0,0,0,.08);
-border-right:7px solid #1B8EBF;
-}
-
-.card-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:18px 22px;
-cursor:pointer;
-color:#fff;
-font-size:20px;
-font-weight:bold;
-transition:.3s;
-}
-
-.card-header:hover{
-filter:brightness(.95);
-}
-
-.card-title{
-display:flex;
-flex-direction:column;
-}
-
-.card-title small{
-font-size:14px;
-font-weight:normal;
-opacity:.9;
-}
-
-.arrow{
-font-size:22px;
-transition:.3s;
-}
-
-.card.active .arrow{
-transform:rotate(180deg);
-}
-
-.card-body{
-max-height:0;
-overflow:hidden;
-transition:.35s;
-padding:0 22px;
-line-height:2;
-font-size:18px;
-background:white;
-}
-
-.card.active .card-body{
-max-height:250px;
-padding:18px 22px;
-}
-</style>
+<link rel="stylesheet" href="style.css">
 
 </head>
 
@@ -132,188 +16,29 @@ padding:18px 22px;
 
 <div class="container">
 
-<div class="header">
-📖 قاموس المصطلحات
-</div>
+    <div class="searchBox">
 
-<div class="searchBox">
-<input
-type="text"
-placeholder="ابحث عن مصطلح...">
-<span>🔍</span>
-</div>
+        <div class="title">
 
-<div id="cards">
+            🔍 محرك البحث داخل المقرر
 
-</div>
+        </div>
 
-</div>
+        <input
+        id="searchInput"
+        type="text"
+        placeholder="اكتب كلمة للبحث...">
 
-<script>
+    </div>
 
-const glossary = [
+    <div id="results">
 
-{
-icon:"✈️",
-color:"#0F6D95",
-title:"وكالة السفر",
-en:"Travel Agency",
-desc:"مؤسسة متخصصة في تقديم خدمات السفر والسياحة، مثل حجز تذاكر الطيران، وحجز الفنادق، وتنظيم الرحلات، وتقديم الاستشارات المتعلقة بالسفر."
-},
-
-{
-icon:"🗺️",
-color:"#157DA8",
-title:"منظم الرحلات",
-en:"Tour Operator",
-desc:"شركة تقوم بتصميم وإعداد البرامج السياحية المتكاملة، والتي تشمل وسائل النقل والإقامة والأنشطة السياحية، ثم تقدمها مباشرة أو من خلال وكالات السفر."
-},
-
-{
-icon:"🎒",
-color:"#1B8EBF",
-title:"الباقة السياحية",
-en:"Tour Package",
-desc:"برنامج سياحي متكامل يجمع عدة خدمات في عرض واحد، مثل تذاكر السفر، والإقامة، ووسائل النقل، والجولات السياحية، مقابل سعر محدد."
-},
-
-{
-icon:"🌍",
-color:"#249CC8",
-title:"أنواع السياحة",
-en:"Types of Tourism",
-desc:"تشير إلى الأنماط المختلفة للسفر وفقًا للغرض من الرحلة، مثل السياحة الترفيهية، والثقافية، والدينية، والعلاجية، والبيئية، وسياحة الأعمال."
-},
-
-{
-icon:"📅",
-color:"#2FAAD2",
-title:"الحجز",
-en:"Reservation",
-desc:"عملية تأكيد الحصول على خدمة مستقبلية، مثل حجز تذكرة طيران أو غرفة فندقية أو رحلة سياحية."
-},
-
-{
-icon:"🛂",
-color:"#3CB7DA",
-title:"التأشيرة",
-en:"Visa",
-desc:"تصريح رسمي تمنحه الدولة يسمح للمسافر بالدخول إلى أراضيها لفترة محددة ووفق شروط معينة."
-},
-
-{
-icon:"📍",
-color:"#0B759C",
-title:"خط سير الرحلة",
-en:"Itinerary",
-desc:"خطة زمنية توضح تفاصيل الرحلة، وتشمل مواعيد السفر والتنقل والإقامة والأنشطة اليومية."
-},
-
-{
-icon:"👨‍💼",
-color:"#14688A",
-title:"الدليل السياحي",
-en:"Tour Guide",
-desc:"شخص مؤهل يرافق الزوار ويقدم لهم المعلومات والإرشادات حول المعالم السياحية والثقافية."
-},
-
-{
-icon:"🏨",
-color:"#1E7E9E",
-title:"تسجيل الوصول",
-en:"Check-in",
-desc:"إجراء يقوم به المسافر لتأكيد حضوره قبل السفر أو عند الوصول إلى الفندق واستلام الخدمة."
-},
-
-{
-icon:"🛡️",
-color:"#095775",
-title:"التأمين على السفر",
-en:"Travel Insurance",
-desc:"وثيقة توفر حماية للمسافر ضد المخاطر المحتملة أثناء الرحلة، مثل إلغاء السفر أو فقدان الأمتعة أو الحالات الطبية الطارئة."
-}
-
-];
-
-const cards = document.getElementById("cards");
-const searchInput = document.querySelector(".searchBox input");
-
-function render(data){
-
-cards.innerHTML="";
-
-data.forEach(item=>{
-
-cards.innerHTML += `
-
-<div class="card">
-
-<div class="card-header" style="background:${item.color};">
-
-<div class="card-title">
-<span>${item.icon} ${item.title}</span>
-<small>${item.en}</small>
-</div>
-
-<div class="arrow">⌄</div>
+    </div>
 
 </div>
 
-<div class="card-body">
-
-${item.desc}
-
-</div>
-
-</div>
-
-`;
-
-});
-
-const allCards=document.querySelectorAll(".card");
-
-allCards.forEach(card=>{
-
-card.querySelector(".card-header").onclick=function(){
-
-allCards.forEach(c=>{
-
-if(c!==card){
-c.classList.remove("active");
-}
-
-});
-
-card.classList.toggle("active");
-
-}
-
-});
-
-}
-
-render(glossary);
-
-searchInput.addEventListener("keyup",function(){
-
-const value=this.value.toLowerCase();
-
-const result=glossary.filter(item=>
-
-item.title.toLowerCase().includes(value) ||
-
-item.en.toLowerCase().includes(value) ||
-
-item.desc.toLowerCase().includes(value)
-
-);
-
-render(result);
-
-});
-
-</script>
+<script src="script.js"></script>
 
 </body>
+
 </html>
